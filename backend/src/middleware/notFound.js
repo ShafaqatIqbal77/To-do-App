@@ -1,0 +1,11 @@
+/**
+ * 404 Middleware for routes that are not defined
+ */
+const notFound = (req, res, next) => {
+  res.status(404).json({
+    success: false,
+    message: `Not Found - ${req.method} ${req.originalUrl}`,
+  });
+};
+
+module.exports = notFound;
